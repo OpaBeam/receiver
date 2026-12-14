@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpaBeam</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="receiver.css">
+  <meta http-equiv="Cache-Control" content="no-cache">
+</head>
+<body>
+  <video id="screen" autoplay muted playsinline></video>
+  <!-- Photos and videos the phone sends (played from the phone's local server). -->
+  <video id="movie" playsinline hidden></video>
+  <img id="photo" alt="" hidden>
+
+  <div id="idle" class="idle">
+    <img src="logo.svg" alt="" width="96" height="96">
+    <div class="wordmark">OpaBeam</div>
+    <p id="status">Connecting to your phone…</p>
+  </div>
+
+  <pre id="stats" class="stats" hidden></pre>
+
+  <!-- Load the code with a unique address each time, so the TV never runs a
+       stale cached copy after an update (GitHub Pages caches for 10 minutes). -->
+  <script>
+    const s = document.createElement('script');
+    s.src = 'receiver.js?t=' + Date.now();
+    document.body.append(s);
+  </script>
+</body>
+</html>
